@@ -261,7 +261,7 @@ Keyword arguments:
 
 * title: The title of the page to load
 
-* pageid: The numeric pageid of the page to load
+* pageid: A positive page ID. Use 0 or -1 to look up the title instead.
 
 * auto_suggest: Let Wikipedia find a valid page title for the query. Default should be False
 
@@ -274,7 +274,7 @@ Return:
 * Error
 */
 func GetPage(title string, pageid int, suggest bool, redirect bool) (page.WikipediaPage, error) {
-	if pageid >= 0 {
+	if pageid > 0 {
 		return page.MakeWikipediaPage(pageid, "", "", redirect)
 	}
 	if title != "" {

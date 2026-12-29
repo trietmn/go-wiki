@@ -461,3 +461,17 @@ func TestGetEmptyCoordinate(t *testing.T) {
 		t.Errorf("%v", err)
 	}
 }
+
+func TestGetPageZeroIDUsesTitle(t *testing.T) {
+	previous := utils.WikiRequester
+	defer func() { utils.WikiRequester = previous }()
+	utils.WikiRequester = MockRequester
+
+	got, err := gowiki.GetPage("Menlo Park, New Jersey", 0, false, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.Title != "Edison, New Jersey" || got.PageID <= 0 {
+		t.Fatalf("got title %q and page ID %d", got.Title, got.PageID)
+	}
+}
